@@ -36,5 +36,6 @@ RDEPENDS:packagegroup-qcom-audio += ' \
     mm-audio-headers \
     acdbdata \
     audio-node \
+    pa-bt-audio \
     ${PULSEAUDIO_PKGS}  \
 '
