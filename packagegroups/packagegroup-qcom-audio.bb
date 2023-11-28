@@ -1,4 +1,4 @@
-SUMMARY = "QTI Audio Package Group"
+SUMMARY = "QCOM Audio Package Group"
 
 LICENSE = "BSD-3-Clause"
 
@@ -9,7 +9,7 @@ inherit packagegroup
 PROVIDES = "${PACKAGES}"
 
 PACKAGES = ' \
-    packagegroup-qti-audio \
+    packagegroup-qcom-audio \
 '
 
 PULSEAUDIO_PKGS = " \
@@ -26,7 +26,7 @@ PULSEAUDIO_PKGS = " \
     pulseaudio-module-qal-voiceui-card \
 "
 
-RDEPENDS:packagegroup-qti-audio += ' \
+RDEPENDS:packagegroup-qcom-audio += ' \
     tinyalsa \
     tinycompress \
     agm \
