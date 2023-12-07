@@ -9,6 +9,7 @@ After=adbd.service
 Type=notify
 ExecStart=/usr/bin/pulseaudio --system --daemonize=no -vvvv
 Restart=on-failure
+RestartSec=3
 StateDirectory=pulse
 
 [Install]
