@@ -9,7 +9,7 @@ FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI += "file://audio/opensource/tinyalsa/"
 SRC_URI += "file://${MACHINE}/"
 
-S = "${WORKDIR}/audio/opensource/tinyalsa/"
+S = "${WORKDIR}/audio/opensource/tinyalsa"
 PR = "r0"
 PV = "1.0"
 

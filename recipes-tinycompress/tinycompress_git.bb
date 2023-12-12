@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM += "file://compress.c;beginline=5;endline=6;md5=f7d7b4acc5a5097
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI += "file://audio/opensource/tinycompress/"
 
-S = "${WORKDIR}/audio/opensource/tinycompress/"
+S = "${WORKDIR}/audio/opensource/tinycompress"
 PR = "r0"
 PV = "1.0"
 
