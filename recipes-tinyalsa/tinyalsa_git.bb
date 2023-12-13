@@ -7,7 +7,6 @@ LIC_FILES_CHKSUM += "file://pcm_plugin.c;beginline=3;endline=4;md5=5b09b9f05328b
 
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI += "file://audio/opensource/tinyalsa/"
-SRC_URI += "file://${MACHINE}/"
 
 S = "${WORKDIR}/audio/opensource/tinyalsa/"
 PR = "r0"
