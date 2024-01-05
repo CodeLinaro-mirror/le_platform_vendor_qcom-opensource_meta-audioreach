@@ -37,5 +37,10 @@ RDEPENDS:packagegroup-qcom-audio += ' \
     acdbdata \
     audio-node \
     pa-bt-audio \
+    sva-capi-uv-wrapper \
+    sva-cnn \
+    sva-listen-sound-model \
+    sva-eai \
+    pa-pal-voiceui \
     ${PULSEAUDIO_PKGS}  \
 '
