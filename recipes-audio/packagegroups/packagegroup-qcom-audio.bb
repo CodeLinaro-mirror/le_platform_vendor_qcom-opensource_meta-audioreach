@@ -30,6 +30,7 @@ RDEPENDS:${PN}:append = ' \
     agm \
     args \
     pal \
+    audio-ftm \
     audioroute \
     mm-audio-headers \
     acdbdata \
