@@ -1,15 +1,16 @@
-From b58e644f8ffeb18093bca1d96fc4d1d0a4164efc Mon Sep 17 00:00:00 2001
+From 8cecccc8956ff8d39117b066f8680f3133a93077 Mon Sep 17 00:00:00 2001
 From: Puneeth Prabhu <quic_pprabh@quicinc.com>
 Date: Thu, 21 Dec 2023 16:31:14 +0530
 Subject: [PATCH] Support native sample rate
 
 Change-Id: Iafcc5968718d98efaf002149174530a0799b376a
+Signed-off-by: Puneeth Prabhu <quic_pprabh@quicinc.com>
 ---
  src/daemon/daemon.conf.in | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/daemon/daemon.conf.in b/src/daemon/daemon.conf.in
-index 908ca24b0..16c860b86 100644
+index 908ca24b0..0168e4846 100644
 --- a/src/daemon/daemon.conf.in
 +++ b/src/daemon/daemon.conf.in
 @@ -54,7 +54,7 @@ ifelse(@HAVE_DBUS@, 1, [dnl
