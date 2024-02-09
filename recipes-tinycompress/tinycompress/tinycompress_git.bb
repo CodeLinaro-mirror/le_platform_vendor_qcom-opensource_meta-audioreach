@@ -9,7 +9,6 @@ FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI += "file://audio/opensource/tinycompress/"
 
 S = "${WORKDIR}/audio/opensource/tinycompress"
-PR = "r0"
 PV = "1.0"
 
 DEPENDS = "virtual/kernel glib-2.0"
