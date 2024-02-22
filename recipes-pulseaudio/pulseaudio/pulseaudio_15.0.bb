@@ -60,13 +60,13 @@ EXTRA_OEMESON:append:qcm6490 = " -Dpal-support-cutils=false"
 
 # Build the pal module on qcm6490
 DEPENDS:append:qcm6490 = " pal"
-EXTRA_OEMESON:append:qcm6490 = " -Dwith-qal=${STAGING_INCDIR}/pal"
-RDEPENDS:pulseaudio-server:append:qcm6490 = " pulseaudio-module-qal-card"
+EXTRA_OEMESON:append:qcm6490 = " -Dwith-pal=${STAGING_INCDIR}/pal"
+RDEPENDS:pulseaudio-server:append:qcm6490 = " pulseaudio-module-pal-card"
 RDEPENDS:pulseaudio-server:append:qcm6490 = " pulseaudio-module-dbus-protocol"
 
 # Build the pal voiceui card on qcm6490
-EXTRA_OEMESON:append:qcm6490 = " -Dwith-qal-voiceui=${STAGING_INCDIR}/pal"
-RDEPENDS:pulseaudio-server:append:qcm6490 = " pulseaudio-module-qal-voiceui-card"
+EXTRA_OEMESON:append:qcm6490 = " -Dwith-pal-voiceui=${STAGING_INCDIR}/pal"
+RDEPENDS:pulseaudio-server:append:qcm6490 = " pulseaudio-module-pal-voiceui-card"
 
-FILES:${PN}-module-qal-card += "${datadir}/pulseaudio/qal"
+FILES:${PN}-module-pal-card += "${datadir}/pulseaudio/pal"
 FILES:${PN} = "${datadir}/* ${libdir}/* ${sysconfdir}/* ${bindir}/* ${base_libdir}/* ${prefix}/libexec/"
