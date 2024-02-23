@@ -12,7 +12,6 @@ SRC_URI = "file://audio/opensource/pulseaudio \
            file://pulseaudio.service \
            file://system-${MACHINE}.pa \
            file://daemon_conf_in.patch \
-           file://0001-Support-native-sample-rate.patch \
            "
 
 S = "${WORKDIR}/audio/opensource/pulseaudio"
