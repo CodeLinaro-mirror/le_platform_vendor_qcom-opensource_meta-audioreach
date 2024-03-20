@@ -36,9 +36,6 @@ do_install:append() {
 		install -d ${D}${includedir}/${i}
 		install -m 0644 ${S}/src/${i}/*.h ${D}${includedir}/${i}/
 	done
-	# not really the expected path for config.h but we can't just
-	# put it ${includedir}, it's too generic a name.
-	install -m 0644 ${WORKDIR}/build/config.h ${D}${includedir}/pulsecore
 }
 
 GROUPADD_PARAM:pulseaudio-server = "-g 5020 pulse"
