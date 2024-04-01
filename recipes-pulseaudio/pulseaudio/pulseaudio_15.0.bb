@@ -10,7 +10,7 @@ SRC_URI = "file://audio/opensource/pulseaudio \
            file://volatiles.04_pulse \
            file://0001-doxygen-meson.build-remove-dependency-on-doxygen-bin.patch \
            file://pulseaudio.service \
-           file://system-${MACHINE}.pa \
+           file://system-qcm6490.pa \
            file://daemon_conf_in.patch \
            "
 
@@ -29,7 +29,7 @@ do_install:append() {
 	# enable the service for multi-user.target
 	ln -sf ${systemd_system_unitdir}/pulseaudio.service \
 	       ${D}${systemd_system_unitdir}/multi-user.target.wants/pulseaudio.service
-	install -m 0644 ${WORKDIR}/system-${MACHINE}.pa ${D}${sysconfdir}/pulse/system.pa
+	install -m 0644 ${WORKDIR}/system-qcm6490.pa ${D}${sysconfdir}/pulse/system.pa
 
 	for i in $(find ${S}/src/pulsecore/ -type d -printf "pulsecore/%P\n"); do
 		[ -n "$(ls ${S}/src/${i}/*.h 2>/dev/null)" ] || continue
