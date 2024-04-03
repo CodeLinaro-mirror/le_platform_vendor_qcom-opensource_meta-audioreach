@@ -52,6 +52,7 @@ FILES_libpulsecore-dev = "${includedir}/pulsecore/*"
 FILES:${PN}-server += "/var/lib/pulse"
 
 EXTRA_OEMESON:append = " -Dpa_version=15.0"
+EXTRA_OEMESON:append = " -Dpa-support-compress-volumeset=true"
 EXTRA_OEMESON:append:qcm6490 = " -Dpal-support-card-status=false"
 EXTRA_OEMESON:append:qcm6490 = " -Dpal-support-cutils=false"
 
