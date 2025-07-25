@@ -9,6 +9,9 @@ PKG_FIXUP:=autoreconf
 
 LOCAL_SRC ?= $(TOPDIR)/src/audio/args
 
+PATCH_PATH ?= $(TOPDIR)/owrt-qti-audio/recipes-multimedia/audio/openwrt/args
+PATCH_FILE = $(PATCH_PATH)/patches/0001-args-osal-adaptations-for-mbb.patch
+
 include $(INCLUDE_DIR)/package.mk
 
 define Package/args
@@ -27,12 +30,9 @@ CONFIGURE_ARGS += \
 		  --with-openwrt \
 		  --with-glib \
 		  --without-cutils \
-		  --with-dummy_diag \
-		  --with-libion
-
-ifeq ($(LINUX_VERSION), 5.15)
-CONFIGURE_ARGS += --with-audio_dma_support
-endif
+		  --with-libion \
+		  --with-qcom \
+		  --with-audio_dma_support
 
 TARGET_CFLAGS += -DFEATURE_IPQ_OPENWRT \
 		-DMDSP_PROC \
@@ -41,14 +41,24 @@ TARGET_CFLAGS += -DFEATURE_IPQ_OPENWRT \
 		-I$(STAGING_DIR)/usr/include/audio-kernel \
 		-I$(STAGING_DIR)/usr/include/audio-kernel/uapi/audio \
 		-I$(STAGING_DIR)/usr/include/audio \
+		-I$(STAGING_DIR)/usr/include/diag
+
+TARGET_LDFLAGS += -L$(STAGING_DIR)/usr/lib
 
 define Build/Prepare
 	mkdir -p $(PKG_BUILD_DIR)
 	$(CP) $(LOCAL_SRC)/* $(PKG_BUILD_DIR)/
+	@if [ -f "$(PATCH_FILE)" ]; then \
+		echo "Applying patch $(PATCH_FILE)"; \
+		patch -d $(PKG_BUILD_DIR) -p1 < $(PATCH_FILE); \
+	else \
+		echo "No patch file found at $(PATCH_FILE)"; \
+	fi
 endef
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(STAGING_DIR)
+	mkdir -p $(1)/usr/share/pkgconfig
 	mkdir -p $(1)/usr/include/acdb/
 	mkdir -p $(1)/usr/include/ats/
 	mkdir -p $(1)/usr/include/ar-util/
@@ -95,24 +105,38 @@ define Build/InstallDev
 	$(CP) $(PKG_BUILD_DIR)/gpr/datalinks/gpr_lx/inc/*.h $(1)/usr/include/gpr/
 	$(CP) $(PKG_BUILD_DIR)/gpr/ext/logging/inc/*.h $(1)/usr/include/gpr/
 	$(CP) $(PKG_BUILD_DIR)/gpr/ext/dynamic_allocation/inc/*.h $(1)/usr/include/gpr/
+
 	$(CP) $(PKG_BUILD_DIR)/spf/.libs/* $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/acdb/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/ar_osal/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/ar_util/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/gpr/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/gsl/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/acdb/ats/.libs/*.so $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/spf/spf.pc $(1)/usr/share/pkgconfig/
+
+	$(CP) $(PKG_BUILD_DIR)/acdb/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/acdb/acdb.pc $(1)/usr/share/pkgconfig/
+
+	$(CP) $(PKG_BUILD_DIR)/ar_osal/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/ar_osal/ar_osal.pc $(1)/usr/share/pkgconfig
+
+	$(CP) $(PKG_BUILD_DIR)/ar_util/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/ar_util/ar_util.pc $(1)/usr/share/pkgconfig
+
+	$(CP) $(PKG_BUILD_DIR)/gpr/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/gpr/gpr.pc $(1)/usr/share/pkgconfig
+
+	$(CP) $(PKG_BUILD_DIR)/gsl/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/gsl/gsl.pc $(1)/usr/share/pkgconfig
+
+	$(CP) $(PKG_BUILD_DIR)/acdb/ats/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/acdb/ats/ats.pc $(1)/usr/share/pkgconfig
 endef
 
 define Package/args/install
 	$(INSTALL_DIR) $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/spf/.libs/* $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/acdb/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/ar_osal/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/ar_util/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/gpr/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/gsl/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/acdb/ats/.libs/*.so $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/acdb/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/ar_osal/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/ar_util/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/gpr/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/gsl/.libs/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/acdb/ats/.libs/*.so* $(1)/usr/lib/
 endef
 
 

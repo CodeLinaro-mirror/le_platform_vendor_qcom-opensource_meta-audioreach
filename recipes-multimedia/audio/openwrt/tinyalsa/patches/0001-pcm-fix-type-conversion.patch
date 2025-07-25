@@ -1,0 +1,31 @@
+This patch file is from Qualcomm Technologies, Inc. and is provided under the following license:
+
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+SPDX-License-Identifier: BSD-3-Clause-Clear
+
+From ddf0779b5e7cb986caef385d7f37667e11274424 Mon Sep 17 00:00:00 2001
+From: Manikantan R <manrav@qti.qualcomm.com>
+Date: Sat, 21 Jun 2025 00:15:08 +0530
+Subject: [PATCH] pcm: fix type conversion
+
+Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
+---
+ src/pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/pcm.c b/src/pcm.c
+index 1b2103a..8d7504b 100644
+--- a/src/pcm.c
++++ b/src/pcm.c
+@@ -1786,7 +1786,7 @@ int pcm_read(struct pcm *pcm, void *data, unsigned int count)
+  */
+ long pcm_get_delay(struct pcm *pcm)
+ {
+-    if (ioctl(pcm->fd, SNDRV_PCM_IOCTL_DELAY, &pcm->pcm_delay) < 0)
++    if (ioctl(pcm->fd, (int)SNDRV_PCM_IOCTL_DELAY, &pcm->pcm_delay) < 0)
+         return -1;
+ 
+     return pcm->pcm_delay;
+-- 
+2.25.1
+

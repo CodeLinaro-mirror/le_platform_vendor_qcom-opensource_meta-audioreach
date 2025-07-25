@@ -1,2 +1,2 @@
-QTIAUDIO:=init-audio kmod-audio-kernel \
-	args acdbdata audio-ftm
+QTIAUDIO:=init-audio kmod-audio-kernel kmod-audio-devicetree \
+	args acdbdata tinyalsa tinycompress agm pal audio-ftm

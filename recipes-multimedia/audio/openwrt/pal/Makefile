@@ -14,7 +14,11 @@ define Package/pal
   CATEGORY:=AUDIO
   MAINTAINER:=QTI MM Audio
   TITLE:=PAL
-  DEPENDS:= +media-headers +tinyalsa +tinycompress +args +libexpat +glib2 +capiv2-headers +acdbdata +audio-route +core-include +agm-sw-binder-client +audio-memlogger +audio-memlogger-headers +vui-interfaces
+  DEPENDS:= +args +libexpat +glib2 +core-include +audio-route
+  DEPENDS+= +agm +tinyalsa +tinycompress
+  DEPENDS+= +media-headers +capiv2-headers +acdbdata
+  DEPENDS+= +audio-memlogger +audio-memlogger-headers
+  DEPENDS+= +vui-dmgr +audio-listen +audio-feature-stats
 endef
 
 define Package/pal/description
@@ -22,11 +26,18 @@ define Package/pal/description
 endef
 
 CONFIGURE_ARGS += \
-	--with-openwrt \
-	--with-glib
+	--with-openwrt=yes \
+	--with-glib \
+	--with-cutils=yes
 
 TARGET_CFLAGS += \
 	-DFEATURE_IPQ_OPENWRT \
+	-DVUI_UNSUPPORTED \
+	-DBLUETOOTH_FEATURES_DISABLED \
+	-DAUDIO_FEATURE_STATS_UNSUPPORTED \
+	-DSOUND_TRIGGER_FEATURES_DISABLED \
+	-DVENDOR_SKU=\\\"sdx\\\" \
+	-DSOUNDDOSE_UNSUPPORTED \
 	-I$(STAGING_DIR)//usr/include \
 	-I$(STAGING_DIR)/usr/include/ar-osal \
 	-I$(STAGING_DIR)/usr/include/ar-gsl/api \
@@ -58,13 +69,11 @@ TARGET_CFLAGS += \
 	-I$(STAGING_DIR)/usr/include/vui-dmgr/ \
 	-I$(STAGING_DIR)/usr/include/system/audio_android_q/
 
-
 define Build/Prepare
 	mkdir -p $(PKG_BUILD_DIR)/
 	$(CP) $(LOCAL_SRC)/* $(PKG_BUILD_DIR)/
 endef
 
-ifeq ($(BOARD),sdx75)
 define Build/InstallDev
 	$(INSTALL_DIR) $(STAGING_DIR)
 	mkdir -p $(1)/usr/include/pal/
@@ -78,23 +87,27 @@ define Build/InstallDev
 	$(CP) $(PKG_BUILD_DIR)/stream/inc/ $(1)/usr/include/pal/
 	$(CP) $(PKG_BUILD_DIR)/utils/inc/ $(1)/usr/include/pal/
 	$(CP) $(PKG_BUILD_DIR)/plugins/*/inc/ $(1)/usr/include/pal/
-	$(CP) ./files/sdxpinn/* $(1)/etc
+
+	$(CP) $(PKG_BUILD_DIR)/.libs/libpal.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/.libs/*.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/.libs/libpal.so $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/*/*/*/*/*/*/.libs/*.so $(1)/usr/lib/
+
+	$(if $(filter sdx85,$(BOARD)),$(CP) ./files/sdxkova/* $(1)/etc)
+	$(if $(filter sdx95,$(BOARD)),$(CP) ./files/sdxecho/* $(1)/etc)
 endef
-endif
 
-
-ifeq ($(BOARD),sdx75)
 define Package/pal/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(INSTALL_DIR) $(1)/etc
-	$(CP) ./files/sdxpinn/* $(1)/etc
+
+	$(CP) $(PKG_BUILD_DIR)/.libs/libpal.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/.libs/*.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/.libs/*.so $(1)/usr/lib/
-	$(CP) $(PKG_BUILD_DIR)/.libs/libpal.so $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/*/*/*/*/*/*/.libs/*.so $(1)/usr/lib/
+
+	$(if $(filter sdx85,$(BOARD)),$(CP) ./files/sdxkova/* $(1)/etc)
+	$(if $(filter sdx95,$(BOARD)),$(CP) ./files/sdxecho/* $(1)/etc)
 endef
-endif
 
 $(eval $(call BuildPackage,pal))
