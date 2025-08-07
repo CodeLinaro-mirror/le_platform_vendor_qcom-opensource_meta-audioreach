@@ -6,9 +6,9 @@ LIC_FILES_CHKSUM = "file://${QCOM_COMMON_LICENSE_DIR}${LICENSE};md5=3771d4920bd6
 DESCRIPTION = "Audio Calibration Library"
 
 FILESPATH   =+ "${WORKSPACE}/:"
-SRC_URI = "file://audio/opensource/audioreach-conf/ar-acdb/acdbdata/"
+SRC_URI = "file://vendor/qcom/opensource/audioreach-conf/ar-acdb/acdbdata/"
 
-S = "${WORKDIR}/audio/opensource/audioreach-conf/ar-acdb/acdbdata"
+S = "${WORKDIR}/vendor/qcom/opensource/audioreach-conf/ar-acdb/acdbdata"
 
 do_install:append:qcm6490() {
     mkdir -p -m 0777 ${D}${sysconfdir}/acdbdata
@@ -43,6 +43,12 @@ do_install:append:qcs9100() {
     mkdir -p -m 0755 ${D}${sysconfdir}/acdbdata/qcs9075_rb8
     install -m 0644 ${S}/qcs9075/qcs9075_rb8/acdb_cal.acdb ${D}${sysconfdir}/acdbdata/qcs9075_rb8/acdb_cal.acdb
     install -m 0644 ${S}/qcs9075/qcs9075_rb8/workspaceFileXml.qwsp ${D}${sysconfdir}/acdbdata/qcs9075_rb8/workspaceFileXml.qwsp
+}
+
+do_install:append:sa535m() {
+    mkdir -p -m 0755 ${D}${sysconfdir}/acdbdata/sa535m
+    install -m 0644 ${S}/sa535m/acdb_cal.acdb ${D}${sysconfdir}/acdbdata/sa535m/acdb_cal.acdb
+    install -m 0644 ${S}/sa535m/workspaceFile.qwsp ${D}${sysconfdir}/acdbdata/sa535m/workspaceFile.qwsp
 }
 
 DEPENDS = "qcom-kvh2xml"

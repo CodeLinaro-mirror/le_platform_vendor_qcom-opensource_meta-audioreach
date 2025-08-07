@@ -4,18 +4,18 @@ DESCRIPTION = "pal"
 SECTION = "multimedia"
 
 LICENSE = "BSD-3-Clause"
-LIC_FILES_CHKSUM += "file://Pal.cpp;beginline=31;endline=32;md5=e733afaf233fbcbc22769d0a9bda0b3e \
-                     file://inc/PalDefs.h;beginline=30;endline=31;md5=e733afaf233fbcbc22769d0a9bda0b3e"
+LIC_FILES_CHKSUM += "file://Pal.cpp;beginline=31;endline=32;md5=c83ea7207cf32b515967896ac7a5f0bc \
+                     file://inc/PalDefs.h;beginline=30;endline=31;md5=5139d3b7406dc3acb86795bb2ac91c28"
 
 FILESPATH =+ "${WORKSPACE}/:"
-SRC_URI  = "file://audio/opensource/arpal-lx/ \
+SRC_URI  = "file://vendor/qcom/opensource/arpal-lx/ \
             file://adsprpcd_audiopd.service"
 
-S = "${WORKDIR}/audio/opensource/arpal-lx"
+S = "${WORKDIR}/vendor/qcom/opensource/arpal-lx"
 
-DEPENDS = "tinyalsa tinycompress qcom-agm qcom-kvh2xml qcom-audioroute dspservices-headers qcom-pal-headers qcom-capv2-api-headers"
+DEPENDS = "liblog tinyalsa tinycompress qcom-agm qcom-kvh2xml qcom-audioroute qcom-pal-headers"
 
-EXTRA_OECONF += " --with-glib --with-syslog --with-qli ac_cv_func_strlcpy=yes"
+EXTRA_OECONF += " --with-glib --with-syslog ac_cv_func_strlcpy=yes --with-telematics=yes"
 
 SYSTEMD_SERVICE:${PN} += "adsprpcd_audiopd.service"
 

@@ -1,15 +1,15 @@
 SUMMARY = "AROSP"
 
 LICENSE = "BSD-3-Clause-Clear"
-LIC_FILES_CHKSUM += "file://gsl/src/gsl_common.c;beginline=8;endline=10;md5=6f047b2e814de1595f895ac349329d91 \
-                     file://gsl/inc/gsl_common.h;beginline=10;endline=12;md5=490aced097891fbcbebdd049f2ceb2a2"
+LIC_FILES_CHKSUM += "file://gsl/src/gsl_common.c;beginline=8;endline=10;md5=11d3c815cc6a184e4353d57fd881075b \
+                     file://gsl/inc/gsl_common.h;beginline=10;endline=12;md5=4dad47014329490ef305842c8f484b7d"
 
 inherit autotools pkgconfig
 
 FILESPATH =+ "${WORKSPACE}/:"
-SRC_URI = "file://audio/opensource/args/"
+SRC_URI = "file://vendor/qcom/opensource/args/"
 
-S = "${WORKDIR}/audio/opensource/args"
+S = "${WORKDIR}/vendor/qcom/opensource/args"
 
 DEPENDS = "glib-2.0 virtual/kernel diag diag-router"
 DEPENDS += "linux-kernel-qcom-headers"
