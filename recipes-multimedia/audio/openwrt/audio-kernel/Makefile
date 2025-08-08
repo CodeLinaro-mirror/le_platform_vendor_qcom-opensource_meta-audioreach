@@ -8,6 +8,7 @@ PKG_LICENSE:=GPL-2.0
 PKG_FIXUP:=autoreconf
 
 LOCAL_SRC ?= $(TOPDIR)/src/vendor/qcom/opensource/audio-kernel
+KERNEL_SRC ?= $(TOPDIR)/src/kernel-6.6/kernel_platform/kernel
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -26,14 +27,13 @@ define Build/Prepare
 	$(CP) $(LOCAL_SRC)/* $(PKG_BUILD_DIR)/
 endef
 
-MAKE_OPTS:= \
-	    M="$(PKG_BUILD_DIR)" \
-        TARGET_SUPPORT="$(KERNEL_PLATFORM_TARGET)"
+MAKE_OPTS:= M="$(PKG_BUILD_DIR)" \
+			TARGET_SUPPORT=sdxecho \
+			KERNEL_SRC=$(KERNEL_SRC)
 
 define Build/Compile
-	$(MAKE) -C "$(LINUX_DIR)" \
-	$(MAKE_OPTS) \
-	modules
+	$(if $(filter sdx85,$(BOARD)),$(MAKE) -C "$(LINUX_DIR)" $(MAKE_OPTS) modules)
+	$(if $(filter sdxecho,$(BOARD)),$(KERNEL_MAKE) -C "$(LINUX_DIR)" $(MAKE_OPTS) modules)
 endef
 
 define Build/InstallDev
@@ -51,6 +51,7 @@ define KernelPackage/audio-kernel/install
 	$(INSTALL_DIR) $(1)/lib/modules/audio/soc/
 	$(INSTALL_DIR) $(1)/lib/modules/audio/ipc/
 
+ifeq ($(BOARD),sdx85)
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/swr_dlkm.ko $(1)/lib/modules/audio/soc/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/swr_ctrl_dlkm.ko $(1)/lib/modules/audio/soc/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/snd_event_dlkm.ko $(1)/lib/modules/audio/soc/
@@ -72,6 +73,14 @@ define KernelPackage/audio-kernel/install
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/wsa881x_dlkm.ko $(1)/lib/modules/audio/asoc/codecs/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/wcd_core_dlkm.ko $(1)/lib/modules/audio/asoc/codecs/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/wcd934x_dlkm.ko $(1)/lib/modules/audio/asoc/codecs/wcd934x/
+else ifeq ($(BOARD),sdxecho)
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/asoc/*.ko $(1)/lib/modules/audio/asoc/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/asoc/codecs/wcd934x/*.ko $(1)/lib/modules/audio/asoc/codecs/wcd934x/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/asoc/codecs/*.ko $(1)/lib/modules/audio/asoc/codecs/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/dsp/*.ko $(1)/lib/modules/audio/dsp/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/soc/*.ko $(1)/lib/modules/audio/soc/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/ipc/*.ko $(1)/lib/modules/audio/ipc/
+endif
 
 	#install audio-kernel ko's in /bin/targets/$(TARGET_VARIANT)/modules to be shown in owrt CRM APPS
 	$(INSTALL_DIR) $(TOPDIR)/bin/targets/$(TARGET_VARIANT)/modules

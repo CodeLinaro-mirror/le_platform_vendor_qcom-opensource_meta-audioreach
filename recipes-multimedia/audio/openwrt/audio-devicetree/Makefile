@@ -29,13 +29,12 @@ define Build/Prepare
 endef
 
 MAKE_OPTS:= \
-	 M="$(PKG_BUILD_DIR)" \
+	M="$(PKG_BUILD_DIR)" \
 	TARGET_SUPPORT="$(KERNEL_PLATFORM_TARGET)"\
+	CONFIG_ARCH_SDXECHO=y
 
 define Build/Compile
-	$(MAKE) -C "$(LINUX_DIR)" \
-	$(MAKE_OPTS) \
-	modules
+	$(MAKE) -C $(PKG_BUILD_DIR) $(MAKE_OPTS) sdxecho-audio
 endef
 
 define Build/InstallDev

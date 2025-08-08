@@ -94,7 +94,7 @@ define Build/InstallDev
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/*/*/*/.libs/*.so $(1)/usr/lib/
 
 	$(if $(filter sdx85,$(BOARD)),$(CP) ./files/sdxkova/* $(1)/etc)
-	$(if $(filter sdx95,$(BOARD)),$(CP) ./files/sdxecho/* $(1)/etc)
+	$(if $(filter sdxecho,$(BOARD)),$(CP) ./files/sdxecho/* $(1)/etc)
 endef
 
 define Package/pal/install
@@ -107,7 +107,7 @@ define Package/pal/install
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/*/*/*/.libs/*.so $(1)/usr/lib/
 
 	$(if $(filter sdx85,$(BOARD)),$(CP) ./files/sdxkova/* $(1)/etc)
-	$(if $(filter sdx95,$(BOARD)),$(CP) ./files/sdxecho/* $(1)/etc)
+	$(if $(filter sdxecho,$(BOARD)),$(CP) ./files/sdxecho/* $(1)/etc)
 endef
 
 $(eval $(call BuildPackage,pal))

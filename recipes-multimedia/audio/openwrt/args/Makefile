@@ -19,7 +19,7 @@ define Package/args
   CATEGORY:=Audio
   MAINTAINER:=QTI MM Audio
   TITLE:=args
-  DEPENDS:= +libstdcpp +libcutils +libion +glib2 +kmod-audio-kernel +diag +common +libutils
+  DEPENDS:= +libstdcpp +libcutils +glib2 +kmod-audio-kernel +diag +common +libutils
 endef
 
 define Package/args/description
@@ -30,7 +30,6 @@ CONFIGURE_ARGS += \
 		  --with-openwrt \
 		  --with-glib \
 		  --without-cutils \
-		  --with-libion \
 		  --with-qcom \
 		  --with-audio_dma_support
 

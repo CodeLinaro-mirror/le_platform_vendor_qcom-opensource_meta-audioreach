@@ -51,7 +51,7 @@ define Build/InstallDev
 	$(if $(filter sdx85,$(BOARD)), \
 	$(CP) $(PKG_BUILD_DIR)/ar/config/sdxkova/ftm_test_config $(1)/etc/)
 
-	$(if $(filter sdx95,$(BOARD)), \
+	$(if $(filter sdxecho,$(BOARD)), \
 	$(CP) $(PKG_BUILD_DIR)/ar/config/sdxecho/ftm_test_config $(1)/etc/)
 endef
 
@@ -63,7 +63,7 @@ define Package/audio-ftm/install
 	$(if $(filter sdx85,$(BOARD)), \
 	$(CP) $(PKG_BUILD_DIR)/ar/config/sdxkova/ftm_test_config $(1)/etc/)
 
-	$(if $(filter sdx95,$(BOARD)), \
+	$(if $(filter sdxecho,$(BOARD)), \
 	$(CP) $(PKG_BUILD_DIR)/ar/config/sdxecho/ftm_test_config $(1)/etc/)
 endef
 

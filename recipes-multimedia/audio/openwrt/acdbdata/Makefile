@@ -42,7 +42,7 @@ define Build/InstallDev
 		$(CP) $(PKG_BUILD_DIR)/sdxkova/acdb_cal.acdb $(1)/etc/acdbdata/sdx_tavil/ && \
 		$(CP) $(PKG_BUILD_DIR)/sdxkova/workspaceFile.qwsp $(1)/etc/acdbdata/sdx_tavil/)
 
-	$(if $(filter sdx95,$(BOARD)), \
+	$(if $(filter sdxecho,$(BOARD)), \
 		$(CP) $(PKG_BUILD_DIR)/sdxecho/acdb_cal.acdb $(1)/etc/acdbdata/sdx_tavil/ && \
 		$(CP) $(PKG_BUILD_DIR)/sdxecho/workspaceFile.qwsp $(1)/etc/acdbdata/sdx_tavil/)
 endef
@@ -58,7 +58,7 @@ define Package/acdbdata/install
 		$(CP) $(PKG_BUILD_DIR)/sdxkova/acdb_cal.acdb $(1)/etc/acdbdata/sdx_tavil/ && \
 		$(CP) $(PKG_BUILD_DIR)/sdxkova/workspaceFile.qwsp $(1)/etc/acdbdata/sdx_tavil/)
 
-	$(if $(filter sdx95,$(BOARD)), \
+	$(if $(filter sdxecho,$(BOARD)), \
 		$(CP) $(PKG_BUILD_DIR)/sdxecho/acdb_cal.acdb $(1)/etc/acdbdata/sdx_tavil/ && \
 		$(CP) $(PKG_BUILD_DIR)/sdxecho/workspaceFile.qwsp $(1)/etc/acdbdata/sdx_tavil/)
 
