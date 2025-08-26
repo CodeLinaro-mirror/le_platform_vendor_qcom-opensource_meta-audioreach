@@ -2,7 +2,8 @@ inherit autotools
 
 DESCRIPTION = "audio node rules"
 LICENSE = "BSD-3-Clause-Clear"
-LIC_FILES_CHKSUM = "file://audio-node.rules;beginline=1;endline=2;md5=0ce4c104f1c8ea3c92d9f1e478703a4d"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
 SRC_URI = "file://audio-node.rules"
 SRC_URI += "file://${BASEMACHINE}/"

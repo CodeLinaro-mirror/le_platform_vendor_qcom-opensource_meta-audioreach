@@ -3,7 +3,8 @@ inherit autotools pkgconfig
 DESCRIPTION = "kvh2xml header"
 
 LICENSE = "BSD-3-Clause-Clear"
-LIC_FILES_CHKSUM += "file://kvh2xml.h;beginline=2;endline=8;md5=8b5e0e20c1b13f57be1ed9416fac4ecc"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI = "file://vendor/qcom/opensource/audioreach-conf/acdbdata"

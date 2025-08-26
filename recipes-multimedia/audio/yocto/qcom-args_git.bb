@@ -1,8 +1,8 @@
 SUMMARY = "AROSP"
 
 LICENSE = "BSD-3-Clause-Clear"
-LIC_FILES_CHKSUM += "file://gsl/src/gsl_common.c;beginline=8;endline=10;md5=11d3c815cc6a184e4353d57fd881075b \
-                     file://gsl/inc/gsl_common.h;beginline=10;endline=12;md5=4dad47014329490ef305842c8f484b7d"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
 inherit autotools pkgconfig
 

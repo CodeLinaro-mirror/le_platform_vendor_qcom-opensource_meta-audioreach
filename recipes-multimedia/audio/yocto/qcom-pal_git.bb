@@ -4,8 +4,8 @@ DESCRIPTION = "pal"
 SECTION = "multimedia"
 
 LICENSE = "BSD-3-Clause"
-LIC_FILES_CHKSUM += "file://Pal.cpp;beginline=31;endline=32;md5=c83ea7207cf32b515967896ac7a5f0bc \
-                     file://inc/PalDefs.h;beginline=30;endline=31;md5=5139d3b7406dc3acb86795bb2ac91c28"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=550794465ba0ec5312d6919e203a55f9"
 
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI  = "file://vendor/qcom/opensource/arpal-lx/ \
