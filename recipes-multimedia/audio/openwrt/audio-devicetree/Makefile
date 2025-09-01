@@ -33,6 +33,12 @@ MAKE_OPTS:= \
 	TARGET_SUPPORT="$(KERNEL_PLATFORM_TARGET)"\
 	CONFIG_ARCH_SDXECHO=y
 
+define Build/Clean
+	rm -rf $(PKG_BUILD_DIR)/
+	rm -rf $(LINUX_DIR)/../techpack-dtbos/sdxecho-audio.dtbo
+	rm -rf $(PKG_BUILD_DIR)/../techpack-dtbos/sdxecho-audio.dtbo
+endef
+
 define Build/Compile
 	$(MAKE) -C $(PKG_BUILD_DIR) $(MAKE_OPTS) sdxecho-audio
 endef
@@ -43,7 +49,9 @@ endef
 
 define KernelPackage/audio-devicetree/install
 	mkdir -p $(LINUX_DIR)/../techpack-dtbos
-	$(CP) $(PKG_BUILD_DIR)/*.dtbo $(LINUX_DIR)/../techpack-dtbos/
+	mkdir -p $(PKG_BUILD_DIR)/../techpack-dtbos
+	$(CP) $(PKG_BUILD_DIR)/sdxecho-audio.dtbo $(LINUX_DIR)/../techpack-dtbos/
+	$(CP) $(PKG_BUILD_DIR)/sdxecho-audio.dtbo $(PKG_BUILD_DIR)/../techpack-dtbos/
 endef
 
 $(eval $(call KernelPackage,audio-devicetree))
