@@ -14,19 +14,19 @@ S = "${WORKDIR}/vendor/qcom/opensource/audio-kernel"
 
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
 
-FILES:${PN} += "${nonarch_base_libdir}/modules/*"
+FILES:${PN} += "${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*"
 FILES:${PN} += "${sysconfdir}/*"
 
 do_install() {
     install -d ${D}${includedir}/audio-kernel/
-    install -d ${D}${nonarch_base_libdir}/modules/extra
+    install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*
     for i in $(find ${WORKDIR}/vendor/qcom/opensource/audio-kernel/. -name "*.ko"); do
-    install -m 0755 ${i} ${D}/${nonarch_base_libdir}/modules/extra/
+    install -m 0755 ${i} ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*
     done
-    rm -fr ${D}/${nonarch_base_libdir}/modules/extra/asoc
-    rm -fr ${D}/${nonarch_base_libdir}/modules/extra/dsp
-    rm -fr ${D}/${nonarch_base_libdir}/modules/extra/ipc
-    rm -fr ${D}/${nonarch_base_libdir}/modules/extra/soc
+    rm -fr ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*/asoc
+    rm -fr ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*dsp
+    rm -fr ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*ipc
+    rm -fr ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*soc
 }
 # The inherit of module.bbclass will automatically name module packages with
 # kernel-module-" prefix as required by the oe-core build environment. Also it

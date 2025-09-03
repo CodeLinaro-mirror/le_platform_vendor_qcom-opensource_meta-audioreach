@@ -40,7 +40,6 @@ case "$1" in
         modprobe snd_event_dlkm
         modprobe pinctrl_wcd_dlkm
         modprobe q6_dlkm
-        modprobe q6_pdr_dlkm
         modprobe q6_notifier_dlkm
         modprobe gpr_dlkm
         modprobe spf_core_dlkm
