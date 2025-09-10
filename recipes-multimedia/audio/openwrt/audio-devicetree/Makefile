@@ -30,7 +30,7 @@ endef
 
 MAKE_OPTS:= \
 	M="$(PKG_BUILD_DIR)" \
-	TARGET_SUPPORT="$(KERNEL_PLATFORM_TARGET)"\
+	TARGET_SUPPORT=sdxecho \
 	CONFIG_ARCH_SDXECHO=y
 
 define Build/Clean
