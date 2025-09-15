@@ -19,6 +19,8 @@ RDEPENDS:${PN} = "glib-2.0 diag diag-router"
 EXTRA_OECONF += " --with-syslog --with-glib --with-dummy_diag --with-audio_dma_support --with-linuxheaderklm  ac_cv_func_strlcpy=yes"
 EXTRA_OECONF += " --with-sanitized-headers=${STAGING_INCDIR}/linux-kernel-qcom/usr/include"
 
+CFLAGS += "-DMDSP_PROC"
+
 SOLIBS = ".so*"
 FILES_SOLIBSDEV = ""
 INSANE_SKIP:${PN} = "dev-so"
