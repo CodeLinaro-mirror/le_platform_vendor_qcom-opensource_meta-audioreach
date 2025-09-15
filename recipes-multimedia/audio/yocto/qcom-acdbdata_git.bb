@@ -47,9 +47,9 @@ do_install:append:qcs9100() {
 }
 
 do_install:append:sa535m() {
-    mkdir -p -m 0755 ${D}${sysconfdir}/acdbdata/sa535m
-    install -m 0644 ${S}/sa535m/acdb_cal.acdb ${D}${sysconfdir}/acdbdata/sa535m/acdb_cal.acdb
-    install -m 0644 ${S}/sa535m/workspaceFile.qwsp ${D}${sysconfdir}/acdbdata/sa535m/workspaceFile.qwsp
+    mkdir -p -m 0755 ${D}${sysconfdir}/acdbdata/sdx_auto
+    install -m 0644 ${S}/sdx_auto/acdb_cal.acdb ${D}${sysconfdir}/acdbdata/sdx_auto/acdb_cal.acdb
+    install -m 0644 ${S}/sdx_auto/workspaceFile.qwsp ${D}${sysconfdir}/acdbdata/sdx_auto/workspaceFile.qwsp
 }
 
 DEPENDS = "qcom-kvh2xml"
