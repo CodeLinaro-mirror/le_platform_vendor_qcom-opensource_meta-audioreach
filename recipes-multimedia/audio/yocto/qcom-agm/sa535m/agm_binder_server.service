@@ -4,9 +4,8 @@
 [Unit]
 Description=Agm Server Init
 SourcePath=/usr/bin/agm_server
-After=init_audio.service servicemanager.service dev-aud_pasthru_modem.device
+After=init_audio.service servicemanager.service
 Requires=init_audio.service servicemanager.service
-BindsTo=dev-aud_pasthru_modem.device
 StartLimitIntervalSec=0
 StartLimitBurst=10
 
@@ -15,6 +14,8 @@ User=audio
 Group=audio
 SupplementaryGroups=binder logd
 Restart=on-failure
+ExecStartPre=+/bin/chown audio:audio /dev/dma_heap/qcom,audio /dev/aud_pasthru_modem
+ExecStartPre=+/bin/chmod 0660 /dev/dma_heap/qcom,audio /dev/aud_pasthru_modem
 ExecStart=/usr/bin/agm_server -s
 
 [Install]
