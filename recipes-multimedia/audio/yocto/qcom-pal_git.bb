@@ -15,7 +15,7 @@ S = "${WORKDIR}/vendor/qcom/opensource/arpal-lx"
 
 DEPENDS = "liblog tinyalsa tinycompress qcom-agm qcom-kvh2xml qcom-audioroute qcom-pal-headers"
 
-EXTRA_OECONF += " --with-glib --with-syslog ac_cv_func_strlcpy=yes --with-telematics=yes"
+EXTRA_OECONF += " --with-glib --with-syslog=yes ac_cv_func_strlcpy=yes --with-telematics=yes --with-cutils=yes"
 
 SYSTEMD_SERVICE:${PN} += "adsprpcd_audiopd.service"
 
@@ -26,9 +26,6 @@ INSANE_SKIP:${PN} = "dev-so"
 do_install:append () {
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/adsprpcd_audiopd.service ${D}${systemd_system_unitdir}
-    install -d ${D}${systemd_system_unitdir}/multi-user.target.wants/
-    ln -sf ${systemd_system_unitdir}/adsprpcd_audiopd.service \
-           ${D}${systemd_system_unitdir}/multi-user.target.wants/adsprpcd_audiopd.service
 }
 
 FILES:${PN} += "${libdir}/*.so ${libdir}/pkgconfig/ ${systemd_unitdir}/system/* ${sysconfdir}/* ${bindir}/*"
