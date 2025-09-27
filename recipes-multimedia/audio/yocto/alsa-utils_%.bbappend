@@ -6,7 +6,7 @@ SRC_URI += "\
     file://tmpfiles.conf \
 "
 do_install:append:qcom() {
-        install -D -m 0644 ${WORKDIR}/tmpfiles.conf ${D}${nonarch_libdir}/tmpfiles.d/alsa_utils.conf
+        install -D -m 0644 ${UNPACKDIR}/tmpfiles.conf ${D}${nonarch_libdir}/tmpfiles.d/alsa_utils.conf
         (cd ${D}; vardir=${localstatedir#*/}; rmdir -v --parents ${vardir}/lib/alsa)
 }
 
