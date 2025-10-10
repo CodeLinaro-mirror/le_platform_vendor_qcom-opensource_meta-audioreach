@@ -15,7 +15,7 @@ S = "${WORKDIR}/vendor/qcom/opensource/arpal-lx"
 
 DEPENDS = "liblog tinyalsa tinycompress qcom-agm qcom-kvh2xml qcom-audioroute qcom-pal-headers"
 
-EXTRA_OECONF += " --with-glib --with-syslog=yes ac_cv_func_strlcpy=yes --with-telematics=yes --with-cutils=yes"
+EXTRA_OECONF += " --with-glib --with-syslog=yes ac_cv_func_strlcpy=yes --with-telematics=yes --with-cutils=yes --with-agm_ipc=yes"
 
 SYSTEMD_SERVICE:${PN} += "adsprpcd_audiopd.service"
 
