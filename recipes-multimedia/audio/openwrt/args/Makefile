@@ -33,7 +33,8 @@ CONFIGURE_ARGS += \
 		  --with-qcom \
 		  --with-audio_dma_support \
 		  --with-dummy_diag=no \
-		  --with-ats_transport_tcp_ip=no
+		  --with-ats_transport_tcp_ip=no \
+		  --with-modem_ssr_support
 
 TARGET_CFLAGS += -DFEATURE_IPQ_OPENWRT \
 		-DMDSP_PROC \
