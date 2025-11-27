@@ -1,40 +1,37 @@
 This patch file is from Qualcomm Technologies, Inc. and is provided under the following license:
 
-Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 SPDX-License-Identifier: BSD-3-Clause-Clear
 
-From 13c5738bb6936d422e6ce9a9385edc2424821339 Mon Sep 17 00:00:00 2001
+From fae889b274bd1d49d97eb0c1c15f17eec6ec53b4 Mon Sep 17 00:00:00 2001
 From: Manikantan R <manrav@qti.qualcomm.com>
-Date: Thu, 19 Jun 2025 22:36:35 +0530
+Date: Thu, 27 Nov 2025 13:36:51 +0530
 Subject: [PATCH] args: osal: adaptations for mbb
 
-Change-Id: I755e376c8a0c5ebb5fb16945ec44ad800e945de7
+Change-Id: I7aded48266b935c40a003889b77be6236c231112
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
 ---
- ar_osal/Makefile.am                      | 11 +++++++++++
- ar_osal/src/linux/ar_osal_mutex.c        |  4 ++--
- ar_osal/src/linux/ar_osal_signal.c       |  4 ++--
- ar_osal/src/linux/qcom/ar_osal_servreg.c |  6 +++---
- 4 files changed, 18 insertions(+), 7 deletions(-)
+ ar_osal/Makefile.am                      | 9 ++++++++-
+ ar_osal/src/linux/ar_osal_mutex.c        | 4 ++--
+ ar_osal/src/linux/ar_osal_signal.c       | 4 ++--
+ ar_osal/src/linux/qcom/ar_osal_servreg.c | 6 +++---
+ 4 files changed, 15 insertions(+), 8 deletions(-)
 
 diff --git a/ar_osal/Makefile.am b/ar_osal/Makefile.am
-index 1ff9060..2a2457a 100644
+index 1ff9060..52eb415 100644
 --- a/ar_osal/Makefile.am
 +++ b/ar_osal/Makefile.am
-@@ -4,7 +4,12 @@ EXTRA_DIST = $(pkgconfig_DATA)
+@@ -4,7 +4,8 @@ EXTRA_DIST = $(pkgconfig_DATA)
  
  AM_CFLAGS = -Wall -Wno-pointer-to-int-cast -Wno-error=unused-function \
              -Wno-error=unused-label
+-AM_CFLAGS += -D__unused=__attribute__\(\(__unused__\)\) -DLINUX_ENABLED
 +
-+if BUILDSYSTEM_OPENWRT
 +AM_CFLAGS += -DLINUX_ENABLED
-+else
- AM_CFLAGS += -D__unused=__attribute__\(\(__unused__\)\) -DLINUX_ENABLED
-+endif
  
  AM_CFLAGS += -I$(srcdir)/api \
               -I$(top_srcdir)/acdb/ats/transports/diag/linux/inc/
-@@ -85,6 +90,12 @@ if USE_G_STR_FUNC
+@@ -85,6 +86,12 @@ if USE_G_STR_FUNC
  AM_CFLAGS += -Dstrlcpy=g_strlcpy -Dstrlcat=g_strlcat
  endif
  
@@ -88,10 +85,10 @@ index 41d6b4e..fa2e587 100644
      return AR_ENOTIMPL;
  }
 diff --git a/ar_osal/src/linux/qcom/ar_osal_servreg.c b/ar_osal/src/linux/qcom/ar_osal_servreg.c
-index a519160..e91e2c4 100644
+index be124f7..6327899 100644
 --- a/ar_osal/src/linux/qcom/ar_osal_servreg.c
 +++ b/ar_osal/src/linux/qcom/ar_osal_servreg.c
-@@ -334,7 +334,7 @@ end:
+@@ -336,7 +336,7 @@ end:
  *  null on failure.
  */
  _IRQL_requires_max_(PASSIVE_LEVEL)
@@ -100,7 +97,7 @@ index a519160..e91e2c4 100644
      _In_opt_ ar_osal_servreg_callback cb_func,
      _In_opt_ void *cb_context,
      _In_ ar_osal_servreg_entry_type *domain,
-@@ -466,8 +466,8 @@ end:
+@@ -468,8 +468,8 @@ end:
  *  Nonzero -- Failure
  */
  _IRQL_requires_max_(PASSIVE_LEVEL)
@@ -112,5 +109,5 @@ index a519160..e91e2c4 100644
      return AR_ENOTIMPL;
  }
 -- 
-2.25.1
+2.34.1
 
