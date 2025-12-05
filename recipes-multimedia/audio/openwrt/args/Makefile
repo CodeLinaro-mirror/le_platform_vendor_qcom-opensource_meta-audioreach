@@ -9,8 +9,11 @@ PKG_FIXUP:=autoreconf
 
 LOCAL_SRC ?= $(TOPDIR)/src/audio/args
 
-PATCH_PATH ?= $(TOPDIR)/owrt-qti-audio/recipes-multimedia/audio/openwrt/args
-PATCH_FILE = $(PATCH_PATH)/patches/0001-args-osal-adaptations-for-mbb.patch
+PATCH_PATH ?= $(TOPDIR)/owrt-qti-audio/recipes-multimedia/audio/openwrt/args/patches
+PATCH_FILES = $(PATCH_PATH)/0001-args-osal-adaptations-for-mbb.patch \
+	      $(PATCH_PATH)/0001-args-gsl-conditional-adaptation-for-MDSP-PROC.patch
+
+
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -49,12 +52,9 @@ TARGET_LDFLAGS += -L$(STAGING_DIR)/usr/lib
 define Build/Prepare
 	mkdir -p $(PKG_BUILD_DIR)
 	$(CP) $(LOCAL_SRC)/* $(PKG_BUILD_DIR)/
-	@if [ -f "$(PATCH_FILE)" ]; then \
-		echo "Applying patch $(PATCH_FILE)"; \
-		patch -d $(PKG_BUILD_DIR) -p1 < $(PATCH_FILE); \
-	else \
-		echo "No patch file found at $(PATCH_FILE)"; \
-	fi
+	echo "Patch files $(PATCH_FILES)"
+	$(foreach patch_file,$(PATCH_FILES), \
+	patch -d $(PKG_BUILD_DIR) -p1 < $(patch_file);)
 endef
 
 define Build/InstallDev
