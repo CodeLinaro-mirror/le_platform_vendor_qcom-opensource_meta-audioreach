@@ -3,47 +3,33 @@ This patch file is from Qualcomm Technologies, Inc. and is provided under the fo
 Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 SPDX-License-Identifier: BSD-3-Clause-Clear
 
-From fae889b274bd1d49d97eb0c1c15f17eec6ec53b4 Mon Sep 17 00:00:00 2001
+From 76a95997abcfa2a30d9ca9a98d533d0f9b126e2c Mon Sep 17 00:00:00 2001
 From: Manikantan R <manrav@qti.qualcomm.com>
-Date: Thu, 27 Nov 2025 13:36:51 +0530
+Date: Fri, 26 Dec 2025 17:50:28 +0530
 Subject: [PATCH] args: osal: adaptations for mbb
 
 Change-Id: I7aded48266b935c40a003889b77be6236c231112
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
 ---
- ar_osal/Makefile.am                      | 9 ++++++++-
+ ar_osal/Makefile.am                      | 2 +-
  ar_osal/src/linux/ar_osal_mutex.c        | 4 ++--
  ar_osal/src/linux/ar_osal_signal.c       | 4 ++--
  ar_osal/src/linux/qcom/ar_osal_servreg.c | 6 +++---
- 4 files changed, 15 insertions(+), 8 deletions(-)
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/ar_osal/Makefile.am b/ar_osal/Makefile.am
-index 1ff9060..52eb415 100644
+index c35c724..28cf27f 100644
 --- a/ar_osal/Makefile.am
 +++ b/ar_osal/Makefile.am
-@@ -4,7 +4,8 @@ EXTRA_DIST = $(pkgconfig_DATA)
+@@ -4,7 +4,7 @@ EXTRA_DIST = $(pkgconfig_DATA)
  
  AM_CFLAGS = -Wall -Wno-pointer-to-int-cast -Wno-error=unused-function \
              -Wno-error=unused-label
 -AM_CFLAGS += -D__unused=__attribute__\(\(__unused__\)\) -DLINUX_ENABLED
-+
 +AM_CFLAGS += -DLINUX_ENABLED
  
- AM_CFLAGS += -I$(srcdir)/api \
-              -I$(top_srcdir)/acdb/ats/transports/diag/linux/inc/
-@@ -85,6 +86,12 @@ if USE_G_STR_FUNC
- AM_CFLAGS += -Dstrlcpy=g_strlcpy -Dstrlcat=g_strlcat
- endif
+ AM_CFLAGS += -I$(srcdir)/api
  
-+if USE_DUMMY_DIAG
-+libar_osal_la_LIBADD += -llog
-+else
-+libar_osal_la_LIBADD += -llog -ldiag
-+endif
-+
- lib_includedir = $(includedir)
- lib_include_HEADERS = $(osal_sources)
- lib_LTLIBRARIES = libar-osal.la
 diff --git a/ar_osal/src/linux/ar_osal_mutex.c b/ar_osal/src/linux/ar_osal_mutex.c
 index 6509573..ff67089 100644
 --- a/ar_osal/src/linux/ar_osal_mutex.c

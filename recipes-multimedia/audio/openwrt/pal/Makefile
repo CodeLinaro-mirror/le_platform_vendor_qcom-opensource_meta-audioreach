@@ -17,7 +17,7 @@ define Package/pal
   DEPENDS:= +args +libexpat +glib2 +core-include +audio-route
   DEPENDS+= +agm +tinyalsa +tinycompress
   DEPENDS+= +media-headers +capiv2-headers +acdbdata
-  DEPENDS+= +audio-memlogger +audio-memlogger-headers
+  DEPENDS+= +audio-memlogger
   DEPENDS+= +vui-dmgr +audio-listen +audio-feature-stats
 endef
 

@@ -27,7 +27,7 @@ index 3106d2e..ca529c9 100644
 +#ifdef MDSP_PROC
 +		if (rc) {
 +			GSL_DBG("Graph Set Cal Not Supported in MDSP_PROC, rc:%d", rc);
-+			rc = AR_OK;
++			rc = AR_EOK;
 +		}
 +#else
  		if (rc == AR_EUNSUPPORTED || rc == AR_ENOTEXIST) {
