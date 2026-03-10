@@ -34,6 +34,7 @@ CONFIGURE_ARGS += --with-glib \
 TARGET_CFLAGS += \
 	-DFEATURE_IPQ_OPENWRT \
 	-DCARD_STATE_UNSUPPORTED \
+	-DCARD_DEF_FILE_NATIVE=\\\"/etc/card-defs.xml\\\" \
 	-I$(STAGING_DIR)/usr/include/ \
 	-I$(STAGING_DIR)/usr/include/glib-2.0/ \
 	-I$(STAGING_DIR)/usr/include/ats/ \

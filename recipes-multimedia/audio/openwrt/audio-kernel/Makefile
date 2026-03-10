@@ -27,8 +27,15 @@ define Build/Prepare
 	$(CP) $(LOCAL_SRC)/* $(PKG_BUILD_DIR)/
 endef
 
+ifneq ($(filter sdxecho.cpe.wkk sdxecho,$(KERNEL_PLATFORM_TARGET)),)
+TARGET_BOARD:=sdxecho
+else
+TARGET_BOARD:=$(KERNEL_PLATFORM_TARGET)
+endif
+
+
 MAKE_OPTS:= M="$(PKG_BUILD_DIR)" \
-			TARGET_SUPPORT="$(KERNEL_PLATFORM_TARGET)" \
+			TARGET_SUPPORT="$(TARGET_BOARD)" \
 			KERNEL_SRC=$(KERNEL_SRC)
 
 define Build/Compile
