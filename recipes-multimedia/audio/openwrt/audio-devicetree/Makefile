@@ -28,8 +28,8 @@ define Build/Prepare
 	$(CP) $(STAGING_DIR)/usr/include/audio-kernel/* $(PKG_BUILD_DIR)/
 endef
 
-ifneq ($(filter sdxecho.cpe.wkk sdxecho,$(KERNEL_PLATFORM_TARGET)),)
-TARGET_BOARD:=sdxecho
+ifneq ($(filter echo.cpe.wkk echo,$(KERNEL_PLATFORM_TARGET)),)
+TARGET_BOARD:=echo
 else
 TARGET_BOARD:=$(KERNEL_PLATFORM_TARGET)
 endif

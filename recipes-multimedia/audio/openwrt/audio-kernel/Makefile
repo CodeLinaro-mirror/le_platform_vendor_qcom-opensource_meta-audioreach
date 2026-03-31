@@ -27,8 +27,8 @@ define Build/Prepare
 	$(CP) $(LOCAL_SRC)/* $(PKG_BUILD_DIR)/
 endef
 
-ifneq ($(filter sdxecho.cpe.wkk sdxecho,$(KERNEL_PLATFORM_TARGET)),)
-TARGET_BOARD:=sdxecho
+ifneq ($(filter echo.cpe.wkk echo,$(KERNEL_PLATFORM_TARGET)),)
+TARGET_BOARD:=echo
 else
 TARGET_BOARD:=$(KERNEL_PLATFORM_TARGET)
 endif
@@ -39,8 +39,8 @@ MAKE_OPTS:= M="$(PKG_BUILD_DIR)" \
 			KERNEL_SRC=$(KERNEL_SRC)
 
 define Build/Compile
-	$(if $(filter sdx85,$(BOARD)),$(MAKE) -C "$(LINUX_DIR)" $(MAKE_OPTS) modules)
-	$(if $(filter sdxecho,$(BOARD)),$(KERNEL_MAKE) -C "$(LINUX_DIR)" $(MAKE_OPTS) modules)
+	$(if $(filter sdx85,$(TARGET_BOARD)),$(MAKE) -C "$(LINUX_DIR)" $(MAKE_OPTS) modules)
+	$(if $(filter echo,$(TARGET_BOARD)),$(KERNEL_MAKE) -C "$(LINUX_DIR)" $(MAKE_OPTS) modules)
 endef
 
 define Build/InstallDev
@@ -58,7 +58,7 @@ define KernelPackage/audio-kernel/install
 	$(INSTALL_DIR) $(1)/lib/modules/audio/soc/
 	$(INSTALL_DIR) $(1)/lib/modules/audio/ipc/
 
-ifeq ($(BOARD),sdx85)
+ifeq ($(TARGET_BOARD),sdx85)
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/swr_dlkm.ko $(1)/lib/modules/audio/soc/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/swr_ctrl_dlkm.ko $(1)/lib/modules/audio/soc/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/snd_event_dlkm.ko $(1)/lib/modules/audio/soc/
@@ -80,7 +80,7 @@ ifeq ($(BOARD),sdx85)
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/wsa881x_dlkm.ko $(1)/lib/modules/audio/asoc/codecs/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/wcd_core_dlkm.ko $(1)/lib/modules/audio/asoc/codecs/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/wcd934x_dlkm.ko $(1)/lib/modules/audio/asoc/codecs/wcd934x/
-else ifeq ($(BOARD),sdxecho)
+else ifeq ($(TARGET_BOARD),echo)
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/asoc/*.ko $(1)/lib/modules/audio/asoc/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/asoc/codecs/wcd934x/*.ko $(1)/lib/modules/audio/asoc/codecs/wcd934x/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/asoc/codecs/*.ko $(1)/lib/modules/audio/asoc/codecs/
