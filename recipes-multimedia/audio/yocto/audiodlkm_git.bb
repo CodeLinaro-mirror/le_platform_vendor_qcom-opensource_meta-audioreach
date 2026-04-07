@@ -12,13 +12,16 @@ SRC_URI = "file://vendor/qcom/opensource/audio-kernel/"
 
 S = "${WORKDIR}/vendor/qcom/opensource/audio-kernel"
 
+AUDIO_INCS = "-I${S} -I${S}/include -I${S}/include/uapi -I${S}/include/uapi/audio"
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
+EXTRA_OEMAKE += "EXTRA_CFLAGS='${AUDIO_INCS}'"
 
 FILES:${PN} += "${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*"
 FILES:${PN} += "${sysconfdir}/*"
 
 do_install() {
     install -d ${D}${includedir}/audio-kernel/
+    cp -r ${S}/include/* ${D}${includedir}/audio-kernel/
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*
     for i in $(find ${WORKDIR}/vendor/qcom/opensource/audio-kernel/. -name "*.ko"); do
     install -m 0755 ${i} ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*
@@ -48,3 +51,6 @@ RPROVIDES:${PN} += "kernel-module-q6-notifier-dlkm-${KERNEL_VERSION}"
 RPROVIDES:${PN} += "kernel-module-stub-dlkm-${KERNEL_VERSION}"
 RPROVIDES:${PN} += "kernel-module-snd-event-dlkm-${KERNEL_VERSION}"
 RPROVIDES:${PN} += "kernel-module-wcd-core-dlkm-${KERNEL_VERSION}"
+RPROVIDES:${PN} += "kernel-module-msm-cdc-pinctrl-dlkm-${KERNEL_VERSION}"
+
+FILES:${PN}-dev += "${includedir}/audio-kernel"
