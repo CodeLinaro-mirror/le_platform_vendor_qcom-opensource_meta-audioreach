@@ -22,12 +22,10 @@ define Package/audio-ftm/description
 endef
 
 CONFIGURE_ARGS += \
-	--with-openwrt \
 	--with-glib \
 	--with-cutils
 
 TARGET_CFLAGS += \
-	-DFEATURE_IPQ_OPENWRT \
 	-I$(STAGING_DIR)/usr/include/diag \
 	-I$(STAGING_DIR)/usr/include \
 	-I$(STAGING_DIR)/usr/include/agm/public \

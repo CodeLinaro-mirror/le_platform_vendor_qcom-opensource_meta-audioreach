@@ -45,6 +45,7 @@ TARGET_CFLAGS += \
 	-I$(STAGING_DIR)/usr/include/ar-gsl/api \
 	-I$(STAGING_DIR)/usr/include/ar_gsl/inc \
 	-I$(STAGING_DIR)/usr/include/spf/api/modules/ \
+	-I$(STAGING_DIR)/usr/include/spf/api/asps/ \
 	-I$(STAGING_DIR)/usr/include/spf/api/apm/ \
 	-I$(STAGING_DIR)/usr/include/spf/api/ \
 	-I$(STAGING_DIR)/usr/include/spf/api/ar_utils/ \
