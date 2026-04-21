@@ -1,0 +1,19 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+[Unit]
+Description=Agm Server Init
+SourcePath=/usr/bin/agm_server
+After=init_audio.service
+Requires=init_audio.service
+
+[Service]
+User=audio
+Group=audio
+SupplementaryGroups=logd
+Restart=on-failure
+ExecStart=/usr/bin/agm_server -s
+ExecReload=/usr/bin/agm_server -r
+
+[Install]
+WantedBy=multi-user.target
