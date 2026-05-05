@@ -38,7 +38,6 @@ case "$1" in
 
         echo "audio:start/load" > /dev/kmsg
         modprobe snd_event_dlkm
-        modprobe pinctrl_wcd_dlkm
         modprobe q6_dlkm
         modprobe q6_notifier_dlkm
         modprobe gpr_dlkm
