@@ -1,18 +1,31 @@
-inherit autotools
+inherit autotools systemd
+
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
 DESCRIPTION = "audio node rules"
 LICENSE = "BSD-3-Clause-Clear"
-LIC_FILES_CHKSUM = "file://audio-node.rules;beginline=1;endline=2;md5=0ce4c104f1c8ea3c92d9f1e478703a4d"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
-SRC_URI += "file://audio-node.rules"
+FILESPATH =+ "${WORKSPACE}/:${THISDIR}/${PN}:"
 
+SRC_URI = "file://sdx_target/start_audio_le \
+file://sdx_target/msm-audio-node.rules \
+file://sdx_target/init_audio.service"
+
+S = "${WORKDIR}"
+
+SYSTEMD_SERVICE:${PN} = "init_audio.service"
 do_compile[noexec] = "1"
 
-S = "${UNPACKDIR}"
-
-do_install() {
-        install -m 0644 ${S}/audio-node.rules -D ${D}${nonarch_base_libdir}/udev/rules.d/audio-node.rules
-
+do_install(){
+	install -m 0555 ${S}/sdx_target/start_audio_le -D ${D}${sysconfdir}/initscripts/start_audio_le
+	install -m 0644 ${S}/sdx_target/msm-audio-node.rules -D ${D}${sysconfdir}/udev/rules.d/msm-audio-node.rules
+	install -m 0644 ${S}/sdx_target/init_audio.service -D ${D}${systemd_unitdir}/system/init_audio.service
 }
 
-FILES_${PN} += "${systemd_unitdir}/system/* ${nonarch_base_libdir}/udev/*"
+FILES:${PN} += "${nonarch_base_libdir}/udev/rules.d"
+FILES:${PN}:append = " ${sysconfdir}/udev/rules.d \
+			${systemd_unitdir}/system \
+			${sysconfdir}/initscripts"

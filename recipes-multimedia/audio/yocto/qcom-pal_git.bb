@@ -4,32 +4,81 @@ DESCRIPTION = "pal"
 SECTION = "multimedia"
 
 LICENSE = "BSD-3-Clause"
-LIC_FILES_CHKSUM += "file://Pal.cpp;beginline=31;endline=32;md5=5352735f69fcae102651eae3705fccc1 \
-                     file://inc/PalDefs.h;beginline=30;endline=31;md5=5139d3b7406dc3acb86795bb2ac91c28"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=550794465ba0ec5312d6919e203a55f9"
 
-FILESPATH =+ "${WORKSPACE}/:"
-SRC_URI  = "file://audio/opensource/arpal-lx/ \
-            file://adsprpcd_audiopd.service"
 
-S = "${UNPACKDIR}/audio/opensource/arpal-lx"
+FILESPATH =+ "${WORKSPACE}/:${THISDIR}/${PN}:"
 
-DEPENDS = "tinyalsa tinycompress qcom-agm qcom-kvh2xml qcom-audioroute dspservices-headers qcom-pal-headers qcom-capv2-api-headers"
+SRC_URI = "file://vendor/qcom/opensource/arpal-lx/ \
+file://adsprpcd_audiopd.service \
+file://sdx_target"
 
-EXTRA_OECONF += " --with-glib --with-syslog --with-qli ac_cv_func_strlcpy=yes"
+S = "${WORKDIR}/vendor/qcom/opensource/arpal-lx"
 
-SYSTEMD_SERVICE:${PN} += "adsprpcd_audiopd.service"
+DEPENDS = "glib-2.0 expat audio-route liblog"
+DEPENDS += "qcom-args qcom-agm qcom-kvh2xml qcom-audio-memlogger"
+DEPENDS += "qcom-vui-dmgr qcom-audio-listen qcom-audio-feature-stats  qcom-capiv2-api-headers"
+DEPENDS += "tinyalsa tinycompress"
+
+EXTRA_OECONF = "--with-openwrt=yes --with-glib --with-cutils=yes"
 
 SOLIBS = ".so*"
 FILES_SOLIBSDEV = ""
 INSANE_SKIP:${PN} = "dev-so"
 
-do_install:append () {
-    install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${UNPACKDIR}/adsprpcd_audiopd.service ${D}${systemd_system_unitdir}
-    install -d ${D}${systemd_system_unitdir}/multi-user.target.wants/
-    ln -sf ${systemd_system_unitdir}/adsprpcd_audiopd.service \
-           ${D}${systemd_system_unitdir}/multi-user.target.wants/adsprpcd_audiopd.service
+CPPFLAGS = '-DVENDOR_SKU=\\"sdx\\"'
+
+CPPFLAGS += '-DCARD_STATE_UNSUPPORTED \
+-DHAPTICS_UNSUPPORTED \
+-DFEATURE_IPQ_OPENWRT \
+-DVUI_UNSUPPORTED \
+-DBLUETOOTH_FEATURES_DISABLED \
+-DAUDIO_FEATURE_STATS_UNSUPPORTED \
+-DSOUND_TRIGGER_FEATURES_DISABLED \
+-DSOUNDDOSE_UNSUPPORTED'
+
+#-DPAL_MEMLOG_UNSUPPORTED
+
+CPPFLAGS += '-I${STAGING_INCDIR} \
+-I${STAGING_INCDIR}/audio_route \
+-I${STAGING_INCDIR}/ar-osal \
+-I${STAGING_INCDIR}/ar-gsl/api \
+-I${STAGING_INCDIR}/ar-gsl/inc \
+-I${STAGING_INCDIR}/spf/api/ \
+-I${STAGING_INCDIR}/spf/api/modules/ \
+-I${STAGING_INCDIR}/spf/api/apm/ \
+-I${STAGING_INCDIR}/spf/api/asps \
+-I${STAGING_INCDIR}/spf/api/ar_utils/ \
+-I${STAGING_INCDIR}/spf/api/vcpm/ \
+-I${STAGING_INCDIR}/agm/public/ \
+-I${STAGING_INCDIR}/agm/private/ \
+-I${STAGING_INCDIR}/agm-sw-binder-server/ \
+-I${STAGING_INCDIR}/capiv2_headers \
+-I${STAGING_INCDIR}/vui-interface/ \
+-I${STAGING_INCDIR}/audio-log-utils \
+-I${STAGING_INCDIR}/audio-listen/ \
+-I${STAGING_INCDIR}/audio-feature-stats/ \
+-I${STAGING_INCDIR}/vui-dmgr/ \
+-I${STAGING_INCDIR}/audio_memlogger \
+-I${STAGING_INCDIR}/audio_memlogger_headers \
+-I${S}/plugins/codecs'
+
+do_install:append() {
+    install -d ${D}${sysconfdir}
+    install -d ${D}${includedir}/pal
+
+    cp ${S}/*.h ${D}${includedir}/pal/
+    cp ${S}/inc/*.h ${D}${includedir}/pal/
+    cp ${S}/device/inc/*.h ${D}${includedir}/pal/
+    cp ${S}/resource_manager/inc/*.h ${D}${includedir}/pal/
+    cp ${S}/session/inc/*.h ${D}${includedir}/pal/
+    cp ${S}/stream/inc/*.h ${D}${includedir}/pal/
+    cp ${S}/utils/inc/*.h ${D}${includedir}/pal/
+    cp ${S}/plugins/*/inc/*.h ${D}${includedir}/pal/
+
+    install -m 0755 ${WORKDIR}/sdx_target/* ${D}${sysconfdir}/
 }
 
-FILES:${PN} += "${libdir}/*.so ${libdir}/pkgconfig/ ${systemd_unitdir}/system/* ${sysconfdir}/* ${bindir}/*"
-FILES:${PN}-dev = "${libdir}/*.la ${includedir}"
+FILES:${PN} += "${libdir}/*.so* ${sysconfdir}/* "
+FILES:${PN}-dev = "${libdir}/*.la ${includedir} ${libdir}/pkgconfig/"

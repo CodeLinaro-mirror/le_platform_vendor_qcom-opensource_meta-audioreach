@@ -1,0 +1,6 @@
+#Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+#SPDX-License-Identifier: BSD-3-Clause-Clear
+
+SUBSYSTEM=="dma_heap", KERNEL=="qcom,audio", OWNER="audio", GROUP="audio", MODE="0660"
+SUBSYSTEM=="msm_audio_ion", KERNEL=="msm_audio_ion", OWNER="audio", GROUP="audio", MODE="0660"
+SUBSYSTEM=="aud_pasthru_modem", KERNEL=="aud_pasthru_modem", OWNER="audio", GROUP="audio", MODE="0660"
