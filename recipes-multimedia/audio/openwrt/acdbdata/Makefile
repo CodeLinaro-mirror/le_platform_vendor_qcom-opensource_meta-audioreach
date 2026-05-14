@@ -21,7 +21,7 @@ define Package/acdbdata/description
   ACDBDATA
 endef
 
-CONFIGURE_ARGS += --with-openwrt \
+CONFIGURE_ARGS += --with-mbb \
 		  --sysconfdir=$(TARGET_SYSCONFDIR) \
 		  --with-qcom
 

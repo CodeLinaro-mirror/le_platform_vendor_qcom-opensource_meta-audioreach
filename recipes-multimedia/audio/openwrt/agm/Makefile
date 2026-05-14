@@ -25,7 +25,7 @@ endef
 
 CONFIGURE_ARGS += --with-glib \
 	--without-cutils \
-	--with-openwrt \
+	--with-armemlog \
 	--with-no-ipc=no \
 	--with-ipc-dbus=no \
 	--with-ipc-swbinder=yes \
