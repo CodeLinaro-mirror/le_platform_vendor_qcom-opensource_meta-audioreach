@@ -44,6 +44,7 @@ do_install_append(){
     install -d ${D}${includedir}/agm/private
     install -d ${D}${includedir}/agm-sw-binder-server
     install -d ${D}${sysconfdir}
+    install -d ${D}${systemd_unitdir}/system/multi-user.target.wants/
 
     cp -r ${S}/snd_parser/inc/*.h ${D}${includedir}/sndparser/
     cp -r ${S}/service/inc/private/* ${D}${includedir}/agm/private/
@@ -59,6 +60,10 @@ do_install_append(){
     install -m 0755 ${WORKDIR}/sdx_target/card-defs.xml ${D}${sysconfdir}/
     install -m 0644 ${WORKDIR}/sdx_target/agm_server.service \
 		-D ${D}${systemd_unitdir}/system/agm_server.service
+
+    ln -sf ${systemd_unitdir}/system/agm_server.service \
+		${D}${systemd_unitdir}/system/multi-user.target.wants/agm_server.service
+
 }
 
 SOLIBS = ".so*"
