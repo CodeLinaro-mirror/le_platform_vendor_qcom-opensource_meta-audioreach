@@ -14,7 +14,7 @@ SRC_URI = "file://audio/opensource/pulseaudio \
            file://daemon_conf_in.patch \
            "
 
-S = "${WORKDIR}/audio/opensource/pulseaudio"
+S = "${UNPACKDIR}/audio/opensource/pulseaudio"
 
 do_compile:prepend() {
 	mkdir -p ${S}/libltdl
@@ -24,12 +24,12 @@ do_compile:prepend() {
 
 do_install:append() {
 	install -d ${D}${systemd_system_unitdir}
-	install -m 0644 ${WORKDIR}/pulseaudio.service ${D}${systemd_system_unitdir}
+	install -m 0644 ${UNPACKDIR}/pulseaudio.service ${D}${systemd_system_unitdir}
 	install -d ${D}${systemd_system_unitdir}/multi-user.target.wants/
 	# enable the service for multi-user.target
 	ln -sf ${systemd_system_unitdir}/pulseaudio.service \
 	       ${D}${systemd_system_unitdir}/multi-user.target.wants/pulseaudio.service
-	install -m 0644 ${WORKDIR}/system-qcm6490.pa ${D}${sysconfdir}/pulse/system.pa
+	install -m 0644 ${UNPACKDIR}/system-qcm6490.pa ${D}${sysconfdir}/pulse/system.pa
 
 	for i in $(find ${S}/src/pulsecore/ -type d -printf "pulsecore/%P\n"); do
 		[ -n "$(ls ${S}/src/${i}/*.h 2>/dev/null)" ] || continue

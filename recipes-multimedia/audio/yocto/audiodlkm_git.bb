@@ -10,7 +10,7 @@ PR = "r0"
 FILESPATH =+ "${WORKSPACE}:"
 SRC_URI = "file://vendor/qcom/opensource/audio-kernel/"
 
-S = "${WORKDIR}/vendor/qcom/opensource/audio-kernel"
+S = "${UNPACKDIR}/vendor/qcom/opensource/audio-kernel"
 
 AUDIO_INCS = "-I${S} -I${S}/include -I${S}/include/uapi -I${S}/include/uapi/audio"
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
@@ -23,7 +23,7 @@ do_install() {
     install -d ${D}${includedir}/audio-kernel/
     cp -r ${S}/include/* ${D}${includedir}/audio-kernel/
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*
-    for i in $(find ${WORKDIR}/vendor/qcom/opensource/audio-kernel/. -name "*.ko"); do
+    for i in $(find ${UNPACKDIR}/vendor/qcom/opensource/audio-kernel/. -name "*.ko"); do
     install -m 0755 ${i} ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*
     done
     rm -fr ${D}/${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*/asoc

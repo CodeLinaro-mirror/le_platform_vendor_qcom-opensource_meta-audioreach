@@ -11,7 +11,7 @@ FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI  = "file://vendor/qcom/opensource/arpal-lx/ \
             file://adsprpcd_audiopd.service"
 
-S = "${WORKDIR}/vendor/qcom/opensource/arpal-lx"
+S = "${UNPACKDIR}/vendor/qcom/opensource/arpal-lx"
 
 DEPENDS = "liblog tinyalsa tinycompress qcom-agm qcom-kvh2xml qcom-audioroute qcom-pal-headers"
 
@@ -25,7 +25,7 @@ INSANE_SKIP:${PN} = "dev-so"
 
 do_install:append () {
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/adsprpcd_audiopd.service ${D}${systemd_system_unitdir}
+    install -m 0644 ${UNPACKDIR}/adsprpcd_audiopd.service ${D}${systemd_system_unitdir}
 }
 
 FILES:${PN} += "${libdir}/*.so ${libdir}/pkgconfig/ ${systemd_unitdir}/system/* ${sysconfdir}/* ${bindir}/*"

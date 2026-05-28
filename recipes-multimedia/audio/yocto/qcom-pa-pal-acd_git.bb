@@ -8,7 +8,7 @@ DESCRIPTION = "ACD UI test app"
 FILESPATH  =+ "${WORKSPACE}:"
 
 SRC_URI = "file://audio/opensource/pulseaudio-plugins/test/acd"
-S = "${WORKDIR}/audio/opensource/pulseaudio-plugins/test/acd"
+S = "${UNPACKDIR}/audio/opensource/pulseaudio-plugins/test/acd"
 
 DEPENDS = "pulseaudio glib-2.0 qcom-pal qcom-vui-interface-header qcom-pal-headers"
 EXTRA_OECONF = "--with-glib"

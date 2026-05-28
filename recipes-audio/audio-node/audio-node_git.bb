@@ -8,7 +8,7 @@ SRC_URI += "file://audio-node.rules"
 
 do_compile[noexec] = "1"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_install() {
         install -m 0644 ${S}/audio-node.rules -D ${D}/lib/udev/rules.d/audio-node.rules

@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM += "file://VoiceUIInterface.h;beginline=9;endline=11;md5=6e8121
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI = "file://audio/opensource/arpal-lx/api/vui-interface/"
 
-S = "${WORKDIR}/audio/opensource/arpal-lx/api/vui-interface"
+S = "${UNPACKDIR}/audio/opensource/arpal-lx/api/vui-interface"
 
 do_compile[noexec] = "1"
 

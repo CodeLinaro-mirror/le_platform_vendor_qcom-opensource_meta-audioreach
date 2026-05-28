@@ -9,6 +9,7 @@ Date: Wed, 19 Oct 2022 17:11:24 +0530
 Subject: [PATCH] utils: tinywavinfo: Fix datatype of variable
 
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
+Upstream-Status: Pending
 ---
  utils/tinywavinfo.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

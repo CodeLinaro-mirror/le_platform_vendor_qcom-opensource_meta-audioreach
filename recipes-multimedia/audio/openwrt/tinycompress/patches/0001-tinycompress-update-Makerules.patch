@@ -12,6 +12,7 @@ Makefile update to export headers and update lib path.
 
 Change-Id: Ic73b08541334a8c2cf9c58b3f7863ae0448ebf16
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
+Upstream-Status: Pending
 ---
  include/Makefile.am | 3 ++-
  src/lib/Makefile.am | 2 +-

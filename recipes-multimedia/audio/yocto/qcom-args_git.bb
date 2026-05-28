@@ -9,7 +9,7 @@ inherit autotools pkgconfig
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI = "file://vendor/qcom/opensource/args/"
 
-S = "${WORKDIR}/vendor/qcom/opensource/args"
+S = "${UNPACKDIR}/vendor/qcom/opensource/args"
 
 DEPENDS = "glib-2.0 virtual/kernel diag diag-router audiodlkm"
 

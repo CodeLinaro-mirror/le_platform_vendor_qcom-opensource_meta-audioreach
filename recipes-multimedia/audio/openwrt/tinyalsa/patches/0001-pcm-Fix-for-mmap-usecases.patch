@@ -12,6 +12,7 @@ Reference change - https://github.com/tinyalsa/tinyalsa/commit/73b9c679a656c7b0f
 
 Change-Id: I9e6a3c5aa93f6a324d67ee184f97f79662c5c211
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
+Upstream-Status: Pending
 ---
  src/pcm.c | 25 ++++++++++++++++++++++---
  1 file changed, 22 insertions(+), 3 deletions(-)

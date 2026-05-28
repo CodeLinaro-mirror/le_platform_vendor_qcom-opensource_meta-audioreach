@@ -10,6 +10,7 @@ Subject: [PATCH 2/3] pcm: Add plugin support for pcm_ioctl
 
 Change-Id: Icd4a36dd89d94abd8ae172c015cbf35642e5fcbd
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
+Upstream-Status: Pending
 ---
  src/pcm.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

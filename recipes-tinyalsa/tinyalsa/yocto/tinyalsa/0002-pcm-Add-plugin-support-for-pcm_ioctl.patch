@@ -7,6 +7,8 @@ From: Rohit kumar <quic_rohkumar@quicinc.com>
 Date: Wed, 22 Nov 2023 00:17:08 +0530
 Subject: [PATCH 2/3] pcm: Add plugin support for pcm_ioctl
 
+Upstream-Status: Pending
+
 Change-Id: Icd4a36dd89d94abd8ae172c015cbf35642e5fcbd
 Signed-off-by: Rohit Kumar <quic_rohkumar@quicinc.com>
 ---

@@ -10,7 +10,7 @@ FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI = "file://vendor/qcom/opensource/agm/"
 SRC_URI += "file://${BASEMACHINE}/agm_binder_server.service"
 
-S = "${WORKDIR}/vendor/qcom/opensource/agm"
+S = "${UNPACKDIR}/vendor/qcom/opensource/agm"
 
 SYSTEMD_SERVICE:${PN} += "agm_binder_server.service"
 
@@ -22,7 +22,7 @@ FILES:${PN} += "${libdir}/*.so ${libdir}/pkgconfig/ ${systemd_unitdir}/system/* 
 FILES:${PN}-dev = "${libdir}/*.la ${includedir}"
 
 do_install:append () {
-    install -m 0644 ${WORKDIR}/${BASEMACHINE}/agm_binder_server.service -D ${D}${systemd_unitdir}/system/agm_binder_server.service
+    install -m 0644 ${UNPACKDIR}/${BASEMACHINE}/agm_binder_server.service -D ${D}${systemd_unitdir}/system/agm_binder_server.service
 }
 
 DEPENDS = "glib-2.0 qcom-kvh2xml tinyalsa tinycompress qcom-args expat binder"

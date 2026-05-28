@@ -10,6 +10,7 @@ Subject: [PATCH] args: osal: adaptations for mbb
 
 Change-Id: I755e376c8a0c5ebb5fb16945ec44ad800e945de7
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
+Upstream-Status: Pending
 ---
  ar_osal/Makefile.am                      | 11 +++++++++++
  ar_osal/src/linux/ar_osal_mutex.c        |  4 ++--

@@ -9,7 +9,7 @@ DESCRIPTION = "Audio Calibration Library"
 FILESPATH   =+ "${WORKSPACE}/:"
 SRC_URI = "file://vendor/qcom/opensource/audioreach-conf/ar-acdb/acdbdata/"
 
-S = "${WORKDIR}/vendor/qcom/opensource/audioreach-conf/ar-acdb/acdbdata"
+S = "${UNPACKDIR}/vendor/qcom/opensource/audioreach-conf/ar-acdb/acdbdata"
 
 do_install:append:qcm6490() {
     mkdir -p -m 0777 ${D}${sysconfdir}/acdbdata
