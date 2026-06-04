@@ -91,7 +91,7 @@ define Build/InstallDev
 	$(CP) $(PKG_BUILD_DIR)/utils/inc/ $(1)/usr/include/pal/
 	$(CP) $(PKG_BUILD_DIR)/plugins/*/inc/ $(1)/usr/include/pal/
 
-	$(CP) $(PKG_BUILD_DIR)/.libs/libpal.so $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/.libs/libar-pal.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/.libs/*.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/.libs/*.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/*/*/*/.libs/*.so $(1)/usr/lib/
@@ -103,7 +103,7 @@ define Package/pal/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(INSTALL_DIR) $(1)/etc
 
-	$(CP) $(PKG_BUILD_DIR)/.libs/libpal.so $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/.libs/libar-pal.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/.libs/*.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/.libs/*.so $(1)/usr/lib/
 	$(CP) $(PKG_BUILD_DIR)/*/*/*/*/*/*/.libs/*.so $(1)/usr/lib/
