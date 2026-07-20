@@ -8,7 +8,7 @@ DESCRIPTION = "Audio FTM"
 FILESPATH   =+ "${WORKSPACE}:"
 SRC_URI     =  "file://audio/opensource/audio_ftm/"
 
-S = "${WORKDIR}/audio/opensource/audio_ftm"
+S = "${UNPACKDIR}/audio/opensource/audio_ftm"
 
 DEPENDS = "tinyalsa glib-2.0 qcom-agm qcom-kvh2xml qcom-args"
 

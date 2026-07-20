@@ -11,11 +11,11 @@ SRC_URI = "git://git.codelinaro.org/clo/le/platform/external/tinyalsa.git;protoc
            file://0001-pcm-Fix-for-mmap-usecases.patch \
            file://0002-pcm-Add-plugin-support-for-pcm_ioctl.patch"
 
-S = "${WORKDIR}/git"
+#S = "${UNPACKDIR}/git"
 
 PV = "1.1.1.qcom+git${SRCPV}"
 
 DEPENDS = "glib-2.0"
 EXTRA_OECONF += "--with-glib"
-EXTRA_OECMAKE += "-DTINYALSA_USES_PLUGINS=1"
+EXTRA_OECMAKE += "-DTINYALSA_USES_PLUGINS=1 -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 CFLAGS += " -fPIC -DPIC"

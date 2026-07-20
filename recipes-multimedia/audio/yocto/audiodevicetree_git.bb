@@ -10,7 +10,7 @@ PR = "r0"
 FILESPATH   =+ "${WORKSPACE}:"
 SRC_URI = "file://vendor/qcom/opensource/audio-devicetree/"
 
-S = "${WORKDIR}/vendor/qcom/opensource/audio-devicetree"
+S = "${UNPACKDIR}/vendor/qcom/opensource/audio-devicetree"
 
 DTC := "${KBUILD_OUTPUT}/scripts/dtc/dtc"
 KERNEL_INCLUDE := "${STAGING_KERNEL_DIR}/include/"
@@ -31,7 +31,7 @@ do_install() {
 do_deploy() {
     install -d ${DEPLOYDIR}/tech_dtbs
     install -m 0644 \
-    ${WORKDIR}/vendor/qcom/opensource/audio-devicetree/*.dtbo \
+    ${UNPACKDIR}/vendor/qcom/opensource/audio-devicetree/*.dtbo \
     ${DEPLOYDIR}/tech_dtbs
 }
 

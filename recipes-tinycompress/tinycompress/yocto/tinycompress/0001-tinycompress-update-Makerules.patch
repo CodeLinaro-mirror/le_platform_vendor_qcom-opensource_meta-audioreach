@@ -7,6 +7,8 @@ From: Manikantan R <quic_manrav@quicinc.com>
 Date: Wed, 10 Apr 2024 23:53:39 +0530
 Subject: [PATCH] tinycompress: update Makerules
 
+Upstream-Status: Inappropriate [cross compiling specific]
+
 Makefile update to export headers and update lib path.
 
 Change-Id: Ic73b08541334a8c2cf9c58b3f7863ae0448ebf16

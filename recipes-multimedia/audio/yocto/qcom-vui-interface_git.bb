@@ -8,7 +8,7 @@ DESCRIPTION = "VUI Interface plugin"
 FILESPATH  =+ "${WORKSPACE}:"
 SRC_URI    =  "file://audio/opensource/arpal-lx/plugins/vui_interface"
 
-S = "${WORKDIR}/audio/opensource/arpal-lx/plugins/vui_interface"
+S = "${UNPACKDIR}/audio/opensource/arpal-lx/plugins/vui_interface"
 
 DEPENDS = "qcom-pal-headers qcom-kvh2xml qcom-vui-interface-header qcom-args"
 

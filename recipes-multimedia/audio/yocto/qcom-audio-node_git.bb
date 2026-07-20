@@ -1,4 +1,4 @@
-inherit autotools systemd
+inherit systemd
 
 DESCRIPTION = "audio node rules"
 LICENSE = "BSD-3-Clause-Clear"
@@ -10,7 +10,7 @@ SRC_URI += "file://${BASEMACHINE}/"
 
 do_compile[noexec] = "1"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 SYSTEMD_SERVICE:${PN} += "init_audio.service"
 
@@ -18,7 +18,7 @@ do_install() {
         install -m 0644 ${S}/audio-node.rules -D ${D}${nonarch_base_libdir}/udev/rules.d/audio-node.rules
 		install -m 0644 ${S}/${BASEMACHINE}/init_audio.service -D ${D}${systemd_unitdir}/system/init_audio.service
 		install -d ${D}${sysconfdir}/initscripts
-		install -m 0555 ${WORKDIR}/${BASEMACHINE}/start_audio_le -D ${D}${sysconfdir}/initscripts/start_audio_le
+		install -m 0555 ${UNPACKDIR}/${BASEMACHINE}/start_audio_le -D ${D}${sysconfdir}/initscripts/start_audio_le
 }
 
 FILES:${PN}  += "${libdir}/systemd \

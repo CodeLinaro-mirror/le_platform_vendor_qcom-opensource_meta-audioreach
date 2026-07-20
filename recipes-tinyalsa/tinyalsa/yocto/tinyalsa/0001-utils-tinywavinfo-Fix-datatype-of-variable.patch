@@ -7,6 +7,8 @@ From: Rohit kumar <quic_rohkumar@quicinc.com>
 Date: Wed, 19 Oct 2022 17:11:24 +0530
 Subject: [PATCH] utils: tinywavinfo: Fix datatype of variable
 
+Upstream-Status: Pending
+
 Signed-off-by: Rohit Kumar <quic_rohkumar@quicinc.com>
 ---
  utils/tinywavinfo.c | 2 +-

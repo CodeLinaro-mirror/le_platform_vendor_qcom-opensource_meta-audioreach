@@ -9,6 +9,7 @@ Date: Sat, 21 Jun 2025 00:15:08 +0530
 Subject: [PATCH] pcm: fix type conversion
 
 Signed-off-by: Manikantan R <manrav@qti.qualcomm.com>
+Upstream-Status: Pending
 ---
  src/pcm.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

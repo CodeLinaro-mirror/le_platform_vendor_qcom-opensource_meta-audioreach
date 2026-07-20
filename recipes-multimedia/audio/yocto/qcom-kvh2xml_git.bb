@@ -9,7 +9,7 @@ ${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI = "file://vendor/qcom/opensource/audioreach-conf/acdbdata"
 
-S = "${WORKDIR}/vendor/qcom/opensource/audioreach-conf/acdbdata"
+S = "${UNPACKDIR}/vendor/qcom/opensource/audioreach-conf/acdbdata"
 
 do_compile[noexec] = "1"
 

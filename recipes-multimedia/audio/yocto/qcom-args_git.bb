@@ -9,13 +9,13 @@ inherit autotools pkgconfig
 FILESPATH =+ "${WORKSPACE}/:"
 SRC_URI = "file://vendor/qcom/opensource/args/"
 
-S = "${WORKDIR}/vendor/qcom/opensource/args"
+S = "${UNPACKDIR}/vendor/qcom/opensource/args"
 
 DEPENDS = "glib-2.0 virtual/kernel diag diag-router audiodlkm"
 
 RDEPENDS:${PN} = "glib-2.0 diag diag-router"
 
-EXTRA_OECONF += " --with-syslog --with-glib --with-dummy_diag=no --with-audio_dma_support  ac_cv_func_strlcpy=yes"
+EXTRA_OECONF += " --with-syslog --with-glib --with-dummy_diag --with-audio_dma_support  ac_cv_func_strlcpy=yes"
 
 CFLAGS += "-DMDSP_PROC"
 CFLAGS += " \
